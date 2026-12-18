@@ -111,7 +111,7 @@ export function Workbench() {
   const activeName = state.notebook_name || notebookName;
 
   return (
-    <div className="flex h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="app-shell">
       <TopBar
         notebookName={activeName}
         telemetry={state.telemetry}
@@ -119,54 +119,53 @@ export function Workbench() {
         runId={state.run_id ?? runId}
       />
       {formError || state.error ? (
-        <div className="border-b border-red-200 bg-red-50 px-4 py-2 text-[13px] text-red-600 dark:border-red-900 dark:bg-red-950 dark:text-red-400">
+        <div className="error-banner" role="alert">
           {formError || state.error}
         </div>
       ) : null}
-      <div className="min-h-0 flex-1 overflow-auto">
-        <div className="flex flex-col min-[1100px]:h-full min-[1100px]:flex-row min-[1100px]:overflow-hidden">
+      <div className="workbench-layout">
           <Sidebar
-          fixtures={fixtures}
-          fixtureId={notebookFile ? null : fixtureId}
-          notebookFile={notebookFile}
-          datasetFile={datasetFile}
-          onFixture={(id) => {
-            setFixtureId(id);
-            setNotebookFile(null);
-            setDatasetFile(null);
-            const match = fixtures.find((item) => item.id === id);
-            if (match) setNotebookName(match.label);
-          }}
-          onNotebook={(file) => {
-            setNotebookFile(file);
-            setFixtureId(null);
-            if (file) setNotebookName(file.name);
-          }}
-          onDataset={setDatasetFile}
-          onRun={onRun}
-          onCancel={onCancel}
-          busy={busy}
-          stages={state.stages}
-          outline={state.outline}
-          selectedCell={focusCell}
-          onSelectCell={selectCell}
-        />
-        <Canvas
-          tab={tab}
-          onTab={setTab}
-          metrics={state.metrics}
-          verification={state.verification}
-          tickets={state.tickets}
-          selectedTicket={selectedTicket}
-          onSelectTicket={selectTicket}
-          eda={state.eda}
-          diff={state.diff}
-          logs={state.logs}
-          focusCell={focusCell}
-          telemetry={state.telemetry}
-          control={controlSummary(summaries, state.fixture_id ?? fixtureId)}
-        />
-        </div>
+            fixtures={fixtures}
+            fixtureId={notebookFile ? null : fixtureId}
+            notebookFile={notebookFile}
+            datasetFile={datasetFile}
+            onFixture={(id) => {
+              setFixtureId(id);
+              setNotebookFile(null);
+              setDatasetFile(null);
+              const match = fixtures.find((item) => item.id === id);
+              if (match) setNotebookName(match.label);
+            }}
+            onNotebook={(file) => {
+              setNotebookFile(file);
+              setFixtureId(null);
+              if (file) setNotebookName(file.name);
+            }}
+            onDataset={setDatasetFile}
+            onRun={onRun}
+            onCancel={onCancel}
+            busy={busy}
+            stages={state.stages}
+            outline={state.outline}
+            selectedCell={focusCell}
+            onSelectCell={selectCell}
+          />
+          <Canvas
+            tab={tab}
+            onTab={setTab}
+            metrics={state.metrics}
+            verification={state.verification}
+            tickets={state.tickets}
+            selectedTicket={selectedTicket}
+            onSelectTicket={selectTicket}
+            eda={state.eda}
+            diff={state.diff}
+            logs={state.logs}
+            focusCell={focusCell}
+            telemetry={state.telemetry}
+            control={controlSummary(summaries, state.fixture_id ?? fixtureId)}
+            runStatus={state.status}
+          />
       </div>
     </div>
   );

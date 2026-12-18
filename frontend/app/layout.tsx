@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Caliper",
-  description: "Notebook leakage verification workbench",
+  title: "Caliper — ML notebook verification",
+  description: "Find leakage, repair evaluation protocols, and verify machine-learning notebooks.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
