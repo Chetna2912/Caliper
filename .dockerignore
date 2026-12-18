@@ -1,0 +1,15 @@
+.git
+.cursor
+.venv
+.env
+backend/runs
+backend/**/__pycache__
+backend/**/.pytest_cache
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/tsconfig.tsbuildinfo
+**/__pycache__
+**/.pytest_cache
+*.pyc
+.DS_Store

@@ -1,0 +1,75 @@
+---
+description: Clinical light-mode visual system for the Caliper diagnostic workbench
+alwaysApply: true
+---
+
+# Caliper Design System
+
+Engineering diagnostic console (Linear light, Stripe docs, W&B). Not a marketing page. Not an AI wrapper.
+
+The app opens directly into the workbench. No hero, no waitlist, no decorative illustration.
+
+## Forbidden
+
+- Purple, indigo, violet, or cyan-pink gradients. No gradient meshes at all.
+- `backdrop-blur`, glassmorphism, neon glow, drop-shadow clouds, ambient orbs.
+- Pulsing or bouncing status dots, sparkle/wand icons, emoji in the UI.
+- `rounded-3xl` / `rounded-full` cards. `shadow-lg` and larger.
+- Low-contrast gray-on-gray text. In dark mode, body and label text stay at zinc-50 / zinc-300 / zinc-400. Do not drop them to zinc-500 on zinc-900.
+
+```tsx
+// BAD
+<div className="rounded-3xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-2xl backdrop-blur">
+  <Sparkles className="animate-pulse" />
+</div>
+```
+
+## Palette
+
+- Canvas: `bg-zinc-50` (`#FAFAFA`). Panels: `bg-white` + `border border-zinc-200` (`#E4E4E7`). `shadow-none`. Popovers only: `shadow-2xs`.
+- Text: `text-zinc-950` / `text-zinc-600` / `text-zinc-500`.
+- Primary button: `bg-zinc-900 text-white hover:bg-zinc-800`.
+- Semantic state only:
+  - Critical: `text-red-600 bg-red-50 border-red-200`
+  - Warning: `text-amber-700 bg-amber-50 border-amber-200`
+  - Pass: `text-green-700 bg-green-50 border-green-200`
+- Diff washes are flat `#FEF2F2` and `#F0FDF4`. Never neon.
+
+## Dark mode
+
+`dark` class on `html` (`darkMode: "class"`). Top-bar toggle persists `caliper-theme` in `localStorage`. With no stored choice, follow `prefers-color-scheme`. Same geometry, type, and semantic meaning as light mode.
+
+- Canvas: `dark:bg-zinc-950`. Panels: `dark:bg-zinc-900` + `dark:border-zinc-800`. `shadow-none`.
+- Text: `dark:text-zinc-50` / `dark:text-zinc-300` / `dark:text-zinc-400`.
+- Primary button inverts: `dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white`.
+- Semantic state only:
+  - Critical: `dark:text-red-400 dark:bg-red-950 dark:border-red-900`
+  - Warning: `dark:text-amber-400 dark:bg-amber-950 dark:border-amber-900`
+  - Pass: `dark:text-green-400 dark:bg-green-950 dark:border-green-900`
+- Diff washes are flat `#3A1C1C` and `#132A1C`. Never neon.
+- Focus: `dark:outline-zinc-100`. No glow rings.
+
+## Type, geometry, icons
+
+- UI: Inter. Code, cell ids, diffs, paths, telemetry, metrics: JetBrains Mono + `tabular-nums`.
+- Headings: tight tracking. Section labels: 11px uppercase tracking-wide `text-zinc-500`.
+- Radius: `rounded-md` (controls, badges), `rounded-lg` (panels). Not larger.
+- Density: `p-4` / `p-5`, rules via `border-zinc-200`. Tables over card grids.
+- Lucide icons: `strokeWidth={1.5}`, 14–16px, zinc or the semantic color of that state.
+
+```tsx
+// GOOD
+<button className="h-8 rounded-md bg-zinc-900 px-3 text-sm text-white hover:bg-zinc-800">
+  Run Verification
+</button>
+<span className="rounded-md border border-red-200 bg-red-50 px-1.5 py-0.5 font-mono text-[11px] text-red-600">
+  critical
+</span>
+```
+
+## Workbench chrome
+
+- Top bar: 52px, `bg-white border-b border-zinc-200`.
+- Sidebar: 280px, `bg-white border-r border-zinc-200`.
+- Canvas: `bg-zinc-50`. Metric row: `grid grid-cols-3 gap-4`.
+- Focus: `outline outline-2 outline-offset-2 outline-zinc-900` (`dark:outline-zinc-100`). No glow rings.

@@ -1,0 +1,23 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-multipart>=0.0.12
+pydantic>=2.9.0
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+duckdb>=1.1.0
+xgboost>=2.1.0
+lightgbm>=4.5.0
+nbformat>=5.10.0
+nbclient>=0.10.0
+ipykernel>=6.29.0
+jupyter-client>=8.6.0
+jupytext>=1.16.0
+nest-asyncio>=1.6.0
+skimpy>=0.0.15
+pandera>=0.20.0
+pytest>=8.3.0
+anthropic>=0.49.0
+# Optional. The control plane imports these when present.
+# e2b>=1.2.0
+# claude-agent-sdk>=0.1.0
